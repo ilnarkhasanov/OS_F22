@@ -1,12 +1,20 @@
 #!/bin/bash
 
 mkdir root_folder
+
+date
+sleep 3
+
 touch root.txt
 
 date
 sleep 3
 
 mkdir home_folder
+
+date
+sleep 3
+
 touch home.txt
 
 ls -tr / > root_folder/root.txt
