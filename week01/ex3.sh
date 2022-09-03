@@ -17,6 +17,9 @@ sleep 3
 
 touch home.txt
 
+date
+sleep 3
+
 ls -tr / > root_folder/root.txt
 ls -tr ~ > home_folder/home.txt
 
