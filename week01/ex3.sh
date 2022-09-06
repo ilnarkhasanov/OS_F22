@@ -1,5 +1,8 @@
 #!/bin/bash
 
+date
+sleep 3
+
 mkdir root_folder
 
 date
