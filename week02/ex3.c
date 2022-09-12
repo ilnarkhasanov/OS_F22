@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <limits.h>
 
-void revstr(char str1[]) {
+void reverse_string(char str1[]) {
     char tmp;  
       
     for (int i = 0; i < strlen(str1) / 2; i++)  
@@ -58,20 +58,9 @@ char* from_decimal_to_b(long long decimal, short b){
         index_of_number_b++;
     }
 
-    revstr(number_in_b);
+    reverse_string(number_in_b);
 
     return number_in_b;
-
-    // long long number_in_b = 0;
-    // int degree = 0;
-
-    // while (decimal != 0){
-    //     number_in_b += (decimal % b) * pow(10, degree);
-    //     degree++;
-    //     decimal /= b;
-    // }
-
-    // return number_in_b;
 }
 
 char* convert(long long number, short old_ns, short new_ns){
