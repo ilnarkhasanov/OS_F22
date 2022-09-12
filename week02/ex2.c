@@ -3,7 +3,12 @@
 
 int main(){
     char string[256];
-    fgets(string, 256, stdin);
+    char symbol;
+    int index_of_string = 0;
+    while((symbol = getchar()) != '\n' && symbol != EOF) {
+        string[index_of_string] = symbol;
+        index_of_string++;
+    }
 
     int dot_position = 0;
     for (; dot_position < strlen(string); dot_position++){
@@ -13,7 +18,7 @@ int main(){
     }
 
     printf("\"");
-    dot_position -= 2;
+    dot_position--;
     for (; dot_position >= 0; dot_position--){
         printf("%c", string[dot_position]);
     }
