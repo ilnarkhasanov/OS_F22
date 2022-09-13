@@ -48,7 +48,7 @@ long long from_a_to_decimal(long long number_in_a, short a){
     return decimal;
 }
 
-char* from_decimal_to_b(long long decimal, short b){
+void from_decimal_to_b(long long decimal, short b){
     char* number_in_b = malloc(sizeof(char) * 64);
     int index_of_number_b = 0;
 
@@ -60,11 +60,13 @@ char* from_decimal_to_b(long long decimal, short b){
 
     reverse_string(number_in_b);
 
-    return number_in_b;
+    for (int i = 0; i < strlen(number_in_b); i++){
+        fputc(number_in_b[i], stdout);
+    }
 }
 
-char* convert(long long number, short old_ns, short new_ns){
-    return from_decimal_to_b(from_a_to_decimal(number, old_ns), new_ns);
+void convert(long long number, short old_ns, short new_ns){
+    from_decimal_to_b(from_a_to_decimal(number, old_ns), new_ns);
 }
 
 int main(){
@@ -83,6 +85,6 @@ int main(){
         return -1;
     }
 
-    printf("%s", convert(old_number, old_ns, new_ns));
+    convert(old_number, old_ns, new_ns);
     return 0;
 }
