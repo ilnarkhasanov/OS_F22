@@ -2,10 +2,17 @@
 #include <stdlib.h>
 #include <math.h>
 
+double absolute(double a){
+    if (a < 0){
+        return -a;
+    }
+    return a;
+}
+
 struct Point
 {
-    int x;
-    int y;
+    double x;
+    double y;
 };
 
 double distance(struct Point* point1, struct Point* point2)
@@ -14,19 +21,29 @@ double distance(struct Point* point1, struct Point* point2)
 }
 
 double area(struct Point* vertex1, struct Point* vertex2, struct Point* vertex3){
-    return 1 / 2 * (vertex1.x * vertex2.y - vertex2.x * vertex1.y + vertex)
+    return 0.5 * absolute(vertex1->x * vertex2->y - 
+                            vertex2->x * vertex1->y + 
+                            vertex2->x * vertex3->y -
+                            vertex3->x * vertex2->y +
+                            vertex3->x * vertex1->y -
+                            vertex1->x * vertex3->y);
 }
 
 int main(){
-    struct Point p1;
+    struct Point A;
     
-    p1.x = 1;
-    p1.y = 1;
+    A.x = 2.5;
+    A.y = 6;
 
-    struct Point p2;
+    struct Point B;
 
-    p2.x = 2;
-    p2.y = 2;
+    B.x = 1;
+    B.y = 2.2;
 
-    printf("%f", distance(&p1, &p2));
+    struct Point C;
+
+    C.x = 10;
+    C.y = 6;
+
+    printf("%f", area(&A, &B, &C));
 }
