@@ -88,13 +88,13 @@ int main(){
 
     struct Directory root_home;
     strcpy(root_home.name, "home");
-    root.nd = 0;
-    root.nf = 0;
+    root_home.nd = 0;
+    root_home.nf = 0;
 
     struct Directory root_bin;
     strcpy(root_bin.name, "bin");
-    root.nd = 0;
-    root.nf = 0;
+    root_bin.nd = 0;
+    root_bin.nf = 0;
 
     add_directory(&root_home, &root);
     add_directory(&root_bin, &root);
