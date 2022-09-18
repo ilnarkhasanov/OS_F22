@@ -135,4 +135,6 @@ int main(){
     // pwd
 
     pwd(&root);
+
+    return 0;
 }
