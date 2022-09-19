@@ -18,7 +18,7 @@ int main(){
         tmp = p + i;
         *tmp = x;
 
-        printf("%d\n", *(p+i));
+        printf("%p\n", p+i);
     }
 
     int age;
@@ -33,8 +33,6 @@ int main(){
     for (int i = 0; i < 5; i++){
         tmp = p + i;
         *tmp = foo(*tmp);
-
-        printf("%d\n", *tmp);
     }
 
     free(p);
