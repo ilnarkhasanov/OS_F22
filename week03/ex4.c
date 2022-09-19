@@ -12,38 +12,55 @@ void* aggregate(
 
     if (size / n == sizeof(int)){
         result = (int*)malloc(sizeof(int));
+
         *(int*)result = *(int*)initial_value;
 
-        for (int i = 0; i < n - 1; i+=2){
-            printf("%d\n", *(int*)opr(base+4*i, base+4*(i+1)));
-            *(int*)result += *(int*)opr(base, base+4);
+        for (int i = 0; i < n; i++){
+            *(int*)result = *(int*)opr((int*)result, base + i * 4);
         }
     }
     else if (size / n == sizeof(double)){
         result = (double*)malloc(sizeof(double));
+
+        *(double*)result = *(double*)initial_value;
+
+        for (int i = 0; i < n; i++){
+            *(double*)result = *(double*)opr((double*)result, base + i * 8);
+        }
     }
-
-    // printf("%d\n", *(int*)opr((int*)base, (int*)(base+1)));
-
-    // int a = 4;
-    // int b = 3;
-
-    // printf("%d\n", *(int*)opr(base, base+4));
 
     return result;
 }
 
-int* sum(const int* a, const int* b){
+void* addInt(const void* a, const void* b){
     int* result = malloc(sizeof(int));
-    *result = *a + *b;
+    *result = *(int*)a + *(int*)b;
+    return result;
+}
+
+void* addDouble(const void* a, const void* b){
+    double* result = malloc(sizeof(double));
+    *result = *(double*)a + *(double*)b;
+    return result;
+}
+
+void* mulInt(const void* a, const void* b){
+    int* result = malloc(sizeof(int));
+    *result = *(int*)a * *(int*)b;
+    return result;
+}
+
+void* mulDouble(const void* a, const void* b){
+    double* result = malloc(sizeof(double));
+    *result = *(double*)a * *(double*)b;
     return result;
 }
 
 int main(){
     int arri[] = { 1, 2, 3, 4, 5 };
-    int initial_value = 0;
+    int initial_value = 1;
 
-    int* a = aggregate(arri, sizeof(arri), 5, &initial_value, &sum);
+    int* a = aggregate(arri, sizeof(arri), 5, &initial_value, &mulInt);
 
     printf("%d", *a);
 
