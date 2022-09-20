@@ -117,5 +117,24 @@ int main(){
     printf("%d\n", *c);
     free(c);
 
+    initial_value_double = 1;
+    double* d = aggregate(arr_double, sizeof(arr_double), 5, &initial_value_double, &mulDouble);
+
+    printf("%f\n", *d);
+    free(d);
+
+    initial_value_int = 0;
+    
+    int* e = aggregate(arr_int, sizeof(arr_int), 5, &initial_value_int, &meanInt);
+
+    printf("%d\n", *e);
+    free(e);
+
+    initial_value_double = 0;
+    double* f = aggregate(arr_double, sizeof(arr_double), 5, &initial_value_double, &meanDouble);
+
+    printf("%f\n", *f);
+    free(f);
+
     return 0;
 }
