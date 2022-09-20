@@ -13,7 +13,7 @@ bool file_count_limit_exceeded(){
 
 struct File{
     int id;
-    char name[63];
+    char name[64];
     int size;
     char data[1024];
 
