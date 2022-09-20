@@ -57,12 +57,12 @@ void* mulDouble(const void* a, const void* b){
 }
 
 int main(){
-    int arri[] = { 1, 2, 3, 4, 5 };
-    int initial_value = 1;
+    double arri[] = { 1, 2, 3, 4, 5 };
+    double initial_value = 1;
 
-    int* a = aggregate(arri, sizeof(arri), 5, &initial_value, &mulInt);
+    double* a = aggregate(arri, sizeof(arri), 5, &initial_value, &mulDouble);
 
-    printf("%d", *a);
+    printf("%f", *a);
 
     free(a);
 
