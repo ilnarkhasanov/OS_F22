@@ -9,14 +9,14 @@ void* aggregate(
     void* (*opr) (const void*, const void*) // the function pointer, used to apply the corresponding operation on the parameters
     ){
     void* result;
-
+    
     if (size / n == sizeof(int)){
         result = (int*)malloc(sizeof(int));
         int* pointer_size = (int*)malloc(sizeof(int));
         *pointer_size = n;
 
         *(int*)result = *(int*)initial_value;
-
+        
         for (int i = 0; i < n; i++){
             *(int*)result += *(int*)opr(pointer_size, base + i * 4);
         }
@@ -74,10 +74,7 @@ void* mulDouble(const void* a, const void* b){
 
 void* meanInt(const void* a, const void* b){
     int* result = malloc(sizeof(int));
-
-    printf("%f\n", *(double*)b / *(double*)a);
-
-    *result = (int)(*(double*)b / *(double*)a);
+    *result = *(int*)b / *(int*)a;
     return result;
 }
 
@@ -88,12 +85,12 @@ void* meanDouble(const void* a, const void* b){
 }
 
 int main(){
-    int arri[] = { 1, 2, 3, 4, 6 };
-    int initial_value = 0;
+    double arri[] = { 1, 2, 3, 4, 6 };
+    double initial_value = 0;
 
-    int* a = aggregate(arri, sizeof(arri), 5, &initial_value, &meanInt);
+    double* a = aggregate(arri, sizeof(arri), 5, &initial_value, &meanDouble);
 
-    printf("%d", *a);
+    printf("%f", *a);
 
     free(a);
 
