@@ -1,0 +1,9 @@
+I had run ./ex3 3 & (running my program in background) and runned pstree command several times. 
+
+I saw that there appeared a parent process ex3 and child process ex3 (first 5 seconds sleeping after forking).
+
+I had waited for 5 seconds and runned pstree again. I got: ex3───2*[ex3]. Then I got ex3───3*[ex3]. Then it disappeared since the program was been finished.
+
+The situation with running ./ex3 5 & is almost similar except that after 5 seconds from ex3───3*[ex3] I have ex3───4*[ex3], also 5 seconds -> ex3───5*[ex3], and final 5 seconds -> disappeared, program was been finished.
+
+The difference is that in second case we create 2 more children and other 3 processes work for 10 seconds more.
