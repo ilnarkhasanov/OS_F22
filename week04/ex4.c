@@ -6,7 +6,7 @@ int main(int argc, char* argv[]){
     char command[256];
 
     while (1){
-        fgets(stdin, 256, command);
+        fgets(command, 256, stdin);
 
         system(command);
     }
