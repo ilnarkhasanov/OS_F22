@@ -25,11 +25,8 @@ int main(int argc, char *argv[]){
 
         for (int i = 0; i < n; i++){
             if (write(fd, message, 1024) == -1){
-                printf("here");
                 return 1;
             }
-
-            usleep(1000);
         }
     }
     

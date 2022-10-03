@@ -28,8 +28,7 @@ int main(){
             return 0;
         }
 
-        printf("here");
-        usleep(3000);
+        sleep(1);
 
         fputs(message, stdout);
     }   
