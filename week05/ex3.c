@@ -10,13 +10,14 @@ struct Interval{
     int b;
 };
 
-bool is_prime(int* n){
-    for (int i = 2; i < *n; i++){
-        if (*n % i == 0){
-            return false;
-        }
-    }
-    return true;
+int is_prime(int* n)
+{
+  if (*n <= 1)
+    return 0;
+  for (int d = 2; d * d <= *n; d++)
+    if (*n % d == 0)
+      return 0;
+  return 1;
 }
 
 void* routine(void* interval){
@@ -41,8 +42,6 @@ void* routine(void* interval){
 }
 
 int main(int argc, char *argv[]){
-    clock_t begin = clock();
-
     int n = atoi(argv[1]);
     int m = atoi(argv[2]);
 
@@ -60,22 +59,18 @@ int main(int argc, char *argv[]){
             i_p->b = n;
         }
 
-        // printf("%d %d\n", i_p->a, i_p->b);
-
         if (i_p->b > n){
             i_p->b = n;
         }
         
         pthread_create(&threads[i], NULL, routine, i_p);
-        pthread_join(threads[i], &result);
+    }
 
+    for (int i = 0; i < m; i++){
+        pthread_join(threads[i], &result);
+        
         total += *(int*)result;
 
         free(result);
     }
-    
-    clock_t end = clock();
-    double time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
-
-    printf("n = %d, m = %d\nTime: %f\n\n", n, m, time_spent);
 }

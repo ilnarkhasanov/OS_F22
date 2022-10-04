@@ -2,8 +2,8 @@ mkfifo /tmp/ex3
 
 gcc -pthread ex3.c -o ex3
 
-./ex3 10000000 1
-./ex3 10000000 2
-./ex3 10000000 4
-./ex3 10000000 10
-./ex3 10000000 100
+time -o ex3.txt -a -p ./ex3 10000000 1
+time -o ex3.txt -a -p ./ex3 10000000 2
+time -o ex3.txt -a -p ./ex3 10000000 4
+time -o ex3.txt -a -p ./ex3 10000000 10
+time -o ex3.txt -a -p ./ex3 10000000 100
