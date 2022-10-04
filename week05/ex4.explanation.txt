@@ -1,0 +1,3 @@
+Time grows as m grows.
+
+It happens because the more we have threads, the more all of them except some one should wait due to mutex locks.

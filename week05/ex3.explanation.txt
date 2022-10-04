@@ -1,0 +1,5 @@
+As m grows, time of executing is decreasing. 
+
+That happens because we distribute the numbers for m threads. Each thread executes its own n/m commands. And these threads run in parallel.
+
+It is much faster that having single thread that operates all n numbers.

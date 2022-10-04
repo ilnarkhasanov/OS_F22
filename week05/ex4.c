@@ -19,7 +19,6 @@ int is_prime(int n)
 void* prime_checker(void* n){
     while (1){
         pthread_mutex_lock(&mutex);
-        printf("c = %d, k = %d\n", c, k);
 
         if (k >= *(int*)n){
             pthread_mutex_unlock(&mutex);
@@ -52,35 +51,5 @@ int main(int argc, char *argv[]){
 
     pthread_attr_destroy(&mutex);
 
-    printf("%d", c);
+    return 0;
 }
-
-// pthread_mutex_t mutex;
-// int mails = 0;
-// int k;
-
-// void* routine(void* arg) {
-//     for (int i = 0; i < 1000000; i++){
-//         pthread_mutex_lock(&mutex);
-//         mails++;
-//         pthread_mutex_unlock(&mutex);
-//     }
-// }
-
-// int main(){
-//     pthread_mutex_init(&mutex, NULL);
-
-//     pthread_t threads[2];
-
-//     for (int i = 0; i < 2; i++){
-//         pthread_create(&threads[i], NULL, routine, NULL);
-//     }
-
-//     for (int i = 0; i < 2; i++){
-//         pthread_join(threads[i], NULL);
-//     }
-
-//     printf("%d", mails);
-
-//     pthread_attr_destroy(&mutex);
-// }
