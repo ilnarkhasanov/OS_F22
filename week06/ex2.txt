@@ -1,0 +1,6 @@
+Average turnaround and waiting times are lesser in "shortest job first" than in "First come, First served".
+
+This happends because in SJF algorithm short jobs do not have to wait for a long time to be executed and since they are also small, 
+their turnaround and waiting times are completely small.
+
+And this matters in sence of average of turnaround time and average waiting time since numbers are smaller.
