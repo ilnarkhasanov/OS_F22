@@ -7,7 +7,6 @@ struct Process {
     int arrival_time;
     int burst_time;
     int index;
-    bool processed;
 
     int completion_time;
     int turnaround_time;
@@ -46,12 +45,6 @@ int main(){
                 swap(&processes[j], &processes[j + 1]);
 
     int total_time = 0;
-
-    // total_time += processes[0].arrival_time + processes[0].burst_time;
-    // printf("Process %d\n", processes[0].index);
-    // printf("Completion time: %d\n", total_time);
-    // printf("Turnaround time: %d\n", processes[0].burst_time);
-    // printf("Waiting time: %d\n\n", 0);
 
     for (int i = 0; i < n; i++){
         if (processes[i].arrival_time >= total_time){
