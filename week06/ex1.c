@@ -63,4 +63,15 @@ int main(){
         printf("Turnaround time: %d\n", processes[i].turnaround_time);
         printf("Waiting time: %d\n\n", processes[i].waiting_time);
     }
+
+    double avg_turnaround_time = 0;
+    double avg_waiting_time = 0;
+
+    for (int i = 0; i < n; i++){
+        avg_turnaround_time += processes[i].turnaround_time / n;
+        avg_waiting_time += processes[i].waiting_time / n;
+    }
+
+    printf("Average turnaround time: %.3f\n", avg_turnaround_time);
+    printf("Average waiting time: %.3f\n", avg_waiting_time);
 }
