@@ -1,0 +1,1 @@
+Using round-robin algorithm, turnaround and waiting times are bigger than in FCFS or SJF since processes have to wait more.
