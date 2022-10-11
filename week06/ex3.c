@@ -221,11 +221,6 @@ int main(){
 
         push_top_to_end_of_queue(&processes_queue, n);
         remove_completed_processes(&processes, &processes_queue, n, total_time);
-
-        // printf("Total time: %d\n", total_time);
-        // print_queue(&processes_queue, n);
-        // RENDER_WAITING_TIMES(&processes, n);
-        // RENDER_COMPLETED_TIMES(&processes, n);
     }
 
 
