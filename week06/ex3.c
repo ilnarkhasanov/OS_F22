@@ -43,9 +43,9 @@ void print_queue(int (*ptr_to_queue)[], size_t queue_size){
 }
 
 void add_to_queue(int (*ptr_to_queue)[], size_t queue_size, int element_to_add){
-    // if (queue_is_empty(ptr_to_queue, queue_size)){
-    //     (*ptr_to_queue)[queue_size - 1] = 0;
-    // }
+    if (queue_is_empty(ptr_to_queue, queue_size)){
+        (*ptr_to_queue)[queue_size - 1] = 0;
+    }
 
     // for (int i = 0; i < queue_size; i++){
     //     if ((*ptr_to_queue)[i] == element_to_add - 1){
@@ -195,6 +195,7 @@ int main(){
 
     // Adding first processes to queue
     int first_process_starts_at = processes[0].arrival_time;
+
     total_time += processes[0].arrival_time;
     for (int process_index = 0; process_index < n; process_index++){
         if (processes[process_index].arrival_time == first_process_starts_at){

@@ -22,6 +22,7 @@ void swap(struct Process* a, struct Process* b){
 
 int main(){
     int n;
+    fputs("Enter the number of processes: ", stdout);
     fscanf(stdin, "%d", &n);
 
     struct Process processes[n];
@@ -31,6 +32,7 @@ int main(){
     int min_arrival_time = INT_MAX;
 
     for (int i = 0; i < n; i++){
+        fputs("Enter the arrival and burst times respectively: ", stdout);
         fscanf(stdin, "%d %d", 
                 &processes[i].arrival_time, 
                 &processes[i].burst_time);
