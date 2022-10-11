@@ -43,13 +43,35 @@ void print_queue(int (*ptr_to_queue)[], size_t queue_size){
 }
 
 void add_to_queue(int (*ptr_to_queue)[], size_t queue_size, int element_to_add){
+    // if (queue_is_empty(ptr_to_queue, queue_size)){
+    //     (*ptr_to_queue)[queue_size - 1] = 0;
+    // }
+
+    // for (int i = 0; i < queue_size; i++){
+    //     if ((*ptr_to_queue)[i] == element_to_add - 1){
+    //         for (int j = 0; j < i; j++){
+    //             (*ptr_to_queue)[j] = (*ptr_to_queue)[j + 1];
+    //         }
+
+    //         (*ptr_to_queue)[i] = element_to_add;
+    //     }
+    // }
+
+    int shifted_index = queue_size;
+    for (int i = 0; i < queue_size; i++){
+        if ((*ptr_to_queue)[i] == element_to_add - 1){
+            shifted_index = i;
+            break;
+        }
+    }
+
     // Shifting
-    for (int i = 0; i < queue_size - 1; i++){
+    for (int i = 0; i < shifted_index; i++){
         (*ptr_to_queue)[i] = (*ptr_to_queue)[i + 1];
     }
 
     // Adding the element
-    (*ptr_to_queue)[queue_size - 1] = element_to_add;
+    (*ptr_to_queue)[shifted_index] = element_to_add;
 }
 
 int get_top_index_of_queue(int (*ptr_to_queue)[], size_t queue_size){
@@ -201,13 +223,10 @@ int main(){
             if (total_time >= processes[process_index].arrival_time && 
                 !processes[process_index].added &&
                 !processes[process_index].completed){
-                // printf("Index added: %d\n", process_index);
                 add_to_queue(&processes_queue, n, processes[process_index].index);
                 processes[process_index].added = true;
             }
         }
-
-        // print_queue(&processes_queue, n);
 
         push_top_to_end_of_queue(&processes_queue, n);
         remove_completed_processes(&processes, &processes_queue, n, total_time);
@@ -215,10 +234,20 @@ int main(){
         // printf("Total time: %d\n", total_time);
         // print_queue(&processes_queue, n);
         // RENDER_WAITING_TIMES(&processes, n);
-        RENDER_COMPLETED_TIMES(&processes, n);
+        // RENDER_COMPLETED_TIMES(&processes, n);
     }
 
 
+    double avg_turnaround_time = 0;
+    double avg_waiting_time = 0;
+
+    for (int i = 0; i < n; i++){
+        avg_turnaround_time += processes[i].turnaround_time / n;
+        avg_waiting_time += processes[i].waiting_time / n;
+    }
+
+    printf("Average turnaround time: %.3f\n", avg_turnaround_time);
+    printf("Average waiting time: %.3f\n", avg_waiting_time);
 
 
 
