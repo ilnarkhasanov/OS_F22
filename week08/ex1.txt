@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   3873	    624	     32	   4529	   11b1	../week06/ex1
