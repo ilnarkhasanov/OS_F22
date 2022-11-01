@@ -1,0 +1,7 @@
+In virtual address we have 16 bits.
+
+Page is 8 KB => offset = 8 * 1024 = 2^13.
+
+Offset = 2^13 => 3 bits is for pages.
+
+Therefire, we have 2^3 = 8 entries.
