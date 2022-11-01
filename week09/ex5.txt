@@ -1,0 +1,3 @@
+Physical address is address that points to a cell of real physical memory.
+
+Virtual address is something like a reference to the physical address, but virtual address itself does not point to any cell of the real memory.
