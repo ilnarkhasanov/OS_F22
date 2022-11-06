@@ -1,0 +1,3 @@
+/home/ilnar/WorkSpace/OSCourse/OS_F22/week10/cmake-build-debug/CMakeFiles/week10.dir
+/home/ilnar/WorkSpace/OSCourse/OS_F22/week10/cmake-build-debug/CMakeFiles/edit_cache.dir
+/home/ilnar/WorkSpace/OSCourse/OS_F22/week10/cmake-build-debug/CMakeFiles/rebuild_cache.dir
