@@ -24,13 +24,13 @@ struct RAM
     int number_of_cells;
     int* memory_cells;
 
-    u_int8_t* counters;
+    int* counters;
 };
 
 struct RAM* initialize_RAM(struct RAM* physical_memory, int number_of_cells) {
     physical_memory->number_of_cells = number_of_cells;
     physical_memory->memory_cells = (int*)malloc(physical_memory->number_of_cells * sizeof(int));
-    physical_memory->counters = (u_int8_t*)malloc(physical_memory->number_of_cells * sizeof(u_int8_t));
+    physical_memory->counters = (int*)malloc(physical_memory->number_of_cells * sizeof(int));
 
     for (int cell_index = 0; cell_index < physical_memory->number_of_cells; cell_index++){
         physical_memory->memory_cells[cell_index] = -1; // setting up the default empty value
@@ -56,10 +56,6 @@ void render_RAM_content(struct RAM* physical_memory) {
 }
 
 int page_position(struct RAM* physical_memory, int cell) {
-    // if (cell == 850){
-    //     render_RAM_content(physical_memory);
-    // }
-
     for (int cell_index = 0; cell_index < physical_memory->number_of_cells; cell_index++){
         if (physical_memory->memory_cells[cell_index] == cell){
             return cell_index;
@@ -81,10 +77,8 @@ void add_to_RAM(struct RAM* physical_memory, int cell) {
     int page_index = page_position(physical_memory, cell);
 
     if (page_index != -1){
-        physical_memory->counters[page_index] += 128;
+        physical_memory->counters[page_index] += 256;
         page_hits++;
-
-        printf("%d\n", cell);
     }
     else{
         page_misses++;
@@ -93,21 +87,11 @@ void add_to_RAM(struct RAM* physical_memory, int cell) {
         for (int cell_index = 0; cell_index < physical_memory->number_of_cells; cell_index++){
             if (physical_memory->memory_cells[cell_index] == -1){
                 physical_memory->memory_cells[cell_index] = cell;
-                physical_memory->counters[cell_index] = 128;
+                physical_memory->counters[cell_index] = 256;
 
                 return;
             }
         }
-
-        // Checking for page frame that is to be removed since it has a counter 00000000
-        // for (int cell_index = 0; cell_index < physical_memory->number_of_cells; cell_index++){
-        //     if (physical_memory->counters[cell_index] == 0){
-        //         physical_memory->memory_cells[cell_index] = cell;
-        //         physical_memory->counters[cell_index] = 128;
-
-        //         return;
-        //     }
-        // }
 
         // Checking for page frame that is to be removed since it was not referenced for a while
         int minimal = 256;
@@ -119,48 +103,50 @@ void add_to_RAM(struct RAM* physical_memory, int cell) {
             }
         }
         physical_memory->memory_cells[minimal_index] = cell;
-        physical_memory->counters[minimal_index] = 128;
+        physical_memory->counters[minimal_index] = 256;
     }
-
-//    render_RAM_content(physical_memory);
 }
 
-int main(int argc, char** argv){
-    // int n = atoi(argv[1]);
+void fetch_data(char filename[256], int* numbers_ptr, int* number_of_elements){
+    FILE* file = fopen(filename, "r");
 
-    FILE* file = fopen("input.txt", "r");
-    
-    int added = 0;
-    int numbers[4096];
-    
     char data[4096];
-    fgets(data, 4096, file);
+    fgets(data, 4096, filename);
     char* token;
     token = strtok(data, " ");
 
     while( token != NULL ) {
-        numbers[added] = atoi(token);
+        *(numbers_ptr+(*number_of_elements)) = atoi(token);
         token = strtok(NULL, " ");
 
-        added++;
+        (*number_of_elements)++;
     }
     
     fclose(file);
+}
+
+int main(int argc, char** argv){
+    int n = atoi(argv[1]);
+    char input_file[256];
+    strcpy(input_file, argv[2]);
+    
+    int added = 0;
+    int numbers[4096];
+
+    fetch_data(input_file, numbers, &added);
 
     page_hits = 0;
     page_misses = 0;
 
     struct RAM physical_memory;
-    initialize_RAM(&physical_memory, 10);
+    initialize_RAM(&physical_memory, n);
     
     for (int i = 0; i < added; i++){
-        if (numbers[i] == 850){
-            int a = 3;
-        }
         add_to_RAM(&physical_memory, numbers[i]);
     }
 
     flush_RAM(&physical_memory);
 
-    printf("%d %d", page_hits, page_misses);
+    double ratio = (double)page_hits / (double)page_misses;
+    printf("n = %d\nHits: %d\nMiss: %d\nHit/Miss ratio: %f\n\n", n, page_hits, page_misses, ratio);
 }
