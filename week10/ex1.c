@@ -111,7 +111,7 @@ void fetch_data(char filename[256], int* numbers_ptr, int* number_of_elements){
     FILE* file = fopen(filename, "r");
 
     char data[4096];
-    fgets(data, 4096, filename);
+    fgets(data, 4096, file);
     char* token;
     token = strtok(data, " ");
 
