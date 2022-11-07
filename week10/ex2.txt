@@ -1,0 +1,7 @@
+I have added 2 tests:
+10 10 10 10 5
+1 2 3 4 5
+
+First test has 3 hits and 2 misses since we firsly add 10 (page fault), then again reference 2 times to 10 (3 hits). Then we added 5 (page fault).
+
+Second test has unique references. Therefore, we have 0 hits and 5 page faults.

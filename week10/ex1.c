@@ -122,6 +122,7 @@ void fetch_data(char filename[256], int* numbers_ptr, int* number_of_elements){
         (*number_of_elements)++;
     }
     
+    free(token);
     fclose(file);
 }
 
