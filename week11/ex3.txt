@@ -1,6 +1,3 @@
--rw-rw-rw- 1 ilnar ilnar 6 Nov 14 20:35 _ex3.txt
--rwxrw-rwx 1 ilnar ilnar 6 Nov 14 20:35 _ex3.txt
-
 660
 110 110 000
 rw- rw- ---
@@ -21,3 +18,7 @@ rwx rwx rwx
 Owner can read, write, and execute
 Group can read, write, and execute
 Anyone else can read, write, and execute
+
+-rw-rw-rw- 1 ilnar ilnar 6 Nov 15 21:07 _ex3.txt
+-rwxrw-rwx 1 ilnar ilnar 6 Nov 15 21:07 _ex3.txt
+-rwxrwxrwx 1 ilnar ilnar 6 Nov 15 21:07 _ex3.txt
