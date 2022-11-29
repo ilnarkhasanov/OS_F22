@@ -48,11 +48,6 @@ int main(void)
                 }
 
                 else if (pressed == 3){
-                    for (int i = 0; i < 3; i++){
-                        printf("%d ", list[i]);
-                    }
-                    printf("\n");
-
                     if (list[0] == 46 && list[1] == 30 && list[2] == 25
                      || list[0] == 46 && list[1] == 25 && list[2] == 30
                      || list[0] == 25 && list[1] == 46 && list[2] == 30
