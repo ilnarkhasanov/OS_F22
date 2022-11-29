@@ -13,10 +13,10 @@ int main(void)
 
     int fd = open("/dev/input/by-path/platform-i8042-serio-0-event-kbd", O_RDONLY);
     if(fd == -1){
-        perror("FAIL");
-        return EXIT_FAILURE;
+        return -1;
     }
-        while (1) {
+
+    while (1) {
         read(fd, &event, sizeof event);
         if (event.type == EV_KEY && event.value >= 0 && event.value <= 2){
             if (event.value == 0){
@@ -30,5 +30,4 @@ int main(void)
             }
         }
     }
-    return 1;
 }
