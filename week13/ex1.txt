@@ -33,3 +33,5 @@
     0000-0000 : pnp 00:02
       0000-0000 : pnp 00:02
 dma1 - first direct access memory controller
+pic1 - first programmable interrupt controller
+timer1 - module for time

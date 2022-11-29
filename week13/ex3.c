@@ -24,8 +24,6 @@ int main(void)
         read(fd, &event, sizeof event);
         if (event.type == EV_KEY && event.value >= 0 && event.value <= 2){
             if (event.value == 0){
-                // printf("RELEASED 0x%04x (%d)\n", (int)event.code, (int)event.code);
-                
                 for (int i = 0; i < pressed; i++){
                     if (list[i] == (int)event.code){
                         for (int j = i + 1; j < pressed; j++){
@@ -39,14 +37,10 @@ int main(void)
                 }
             }
             if (event.value == 1){
-                // printf("PRESSED 0x%04x (%d)\n", (int)event.code, (int)event.code);
                 list[pressed] = (int)event.code;
                 pressed++;
             }
             if (event.value == 2){
-                printf("REPEATED 0x%04x (%d)\n", (int)event.code, (int)event.code);
-
-
                 if (pressed == 2){
                     if (list[0] == 18 && list[1] == 25 || list[0] == 25 && list[1] == 18){
                         printf("I passed the Exam\n");
